@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATCHA MONSTER CANDY | 感覚が、覚醒します。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#070c07;
+  --bg-mid:#0d180d;
+  --bg-light:#162616;
+  --green:#5dcc7a;
+  --green-dim:#2e6b40;
+  --green-dark:#1a3a22;
+  --purple:#9b59d4;
+  --purple-light:#c084fc;
+  --purple-dark:#4c1d95;
+  --text:#eef7e8;
+  --text-dim:#7aab88;
+  --text-muted:#3d6349;
+  --border:rgba(93,204,122,0.12);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk','Noto Serif JP',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Noise overlay */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;pointer-events:none;z-index:9999;
+}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:24px 48px;display:flex;justify-content:space-between;align-items:center;
+  transition:background .3s,padding .3s;
+}
+.nav.scrolled{
+  background:rgba(7,12,7,.88);backdrop-filter:blur(16px);
+  padding:16px 48px;border-bottom:1px solid var(--border);
+}
+.nav-brand{font-size:13px;font-weight:700;letter-spacing:.28em;color:var(--green);text-decoration:none;text-transform:uppercase;}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:var(--bg);
+  padding:10px 26px;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--purple-light);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:120px 40px 80px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%,#1a3a2270 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 78% 78%,#4c1d9528 0%,transparent 60%),
+    var(--bg);
+}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+
+.eyebrow{
+  font-size:10px;font-weight:500;letter-spacing:.38em;color:var(--green);
+  text-transform:uppercase;margin-bottom:36px;
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::before,.eyebrow::after{
+  content:'';display:inline-block;width:28px;height:1px;
+  background:var(--green);opacity:.5;
+}
+
+/* Candy visual — product photo */
+.candy-orb{
+  width:min(400px,68vw);
+  margin-bottom:48px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.candy-orb::before{
+  content:'';
+  position:absolute;inset:-20px;
+  background:radial-gradient(ellipse at 50% 60%,rgba(93,204,122,.2) 0%,rgba(155,89,212,.1) 45%,transparent 70%);
+  pointer-events:none;
+  border-radius:50%;
+  animation:glowPulse 4s ease-in-out infinite;
+}
+.candy-orb img{
+  width:100%;height:auto;display:block;
+  position:relative;z-index:1;
+  filter:drop-shadow(0 0 40px rgba(93,204,122,.45)) drop-shadow(0 0 100px rgba(155,89,212,.25));
+  -webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%, black 35%, rgba(0,0,0,.8) 55%, transparent 78%);
+  mask-image:radial-gradient(ellipse 75% 75% at 50% 50%, black 35%, rgba(0,0,0,.8) 55%, transparent 78%);
+}
+@keyframes glowPulse{0%,100%{opacity:.6;}50%{opacity:1;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.hero-title{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(52px,10vw,118px);
+  font-weight:300;line-height:1.0;letter-spacing:-.02em;
+  color:var(--text);margin-bottom:6px;
+}
+.hero-title .ac{color:var(--green);font-style:italic;}
+
+.hero-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,4vw,48px);
+  font-weight:300;font-style:italic;
+  color:var(--text-dim);margin-bottom:40px;
+}
+
+.hero-desc{
+  font-size:14px;line-height:1.95;color:var(--text-dim);
+  max-width:420px;margin-bottom:56px;font-weight:300;letter-spacing:.04em;
+}
+
+.cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--green);color:var(--bg);
+  padding:16px 44px;font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.btn-primary:hover{background:var(--text);transform:translateY(-2px);}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--text-dim);
+  padding:16px 40px;font-size:12px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;
+  border:1px solid var(--border);transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);}
+
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-muted);font-size:9px;letter-spacing:.25em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--green-dim),transparent);
+  animation:scl 1.6s ease infinite;
+}
+@keyframes scl{
+  0%{transform:scaleY(0);transform-origin:top;}
+  49%{transform:scaleY(1);transform-origin:top;}
+  50%{transform:scaleY(1);transform-origin:bottom;}
+  100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+/* ── MARQUEE ── */
+.marquee{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:18px 0;overflow:hidden;background:var(--bg-mid);
+}
+.marquee-track{display:flex;animation:mq 22s linear infinite;width:max-content;}
+.marquee-item{
+  display:flex;align-items:center;gap:36px;padding:0 36px;white-space:nowrap;
+}
+.mq-text{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted);}
+.mq-dot{width:4px;height:4px;border-radius:50%;background:var(--green);flex-shrink:0;}
+@keyframes mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SHARED ── */
+.sec{padding:130px 48px;max-width:1200px;margin:0 auto;}
+.sec-full{padding:130px 48px;}
+.sec-bg{background:var(--bg-mid);}
+
+.label{
+  font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--green);margin-bottom:32px;
+  display:flex;align-items:center;gap:14px;
+}
+.label::after{content:'';flex:1;max-width:56px;height:1px;background:var(--border);}
+.label-center{justify-content:center;}
+.label-center::after{display:none;}
+
+.serif{font-family:'Cormorant Garamond','Noto Serif JP',serif;}
+
+.divider{height:1px;background:var(--border);max-width:1200px;margin:0 auto;}
+
+/* ── SECTION 2: WHY ── */
+.why-wrap{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.why-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(34px,4.5vw,60px);font-weight:300;line-height:1.35;
+  color:var(--text);margin-bottom:32px;
+}
+.why-h em{color:var(--green);font-style:normal;}
+.why-body{font-size:15px;line-height:2.0;color:var(--text-dim);font-weight:300;letter-spacing:.04em;}
+.why-body p+p{margin-top:20px;}
+
+.blockquote{
+  border-left:2px solid var(--green);padding:24px 32px;
+  background:rgba(93,204,122,.03);margin-bottom:40px;
+}
+.blockquote p{
+  font-family:'Cormorant Garamond',serif;font-size:22px;
+  font-style:italic;color:var(--text-dim);line-height:1.75;
+}
+
+.stats{display:flex;gap:40px;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:42px;
+  font-weight:300;line-height:1;
+}
+.stat-label{font-size:10px;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:4px;}
+
+/* ── SECTION 3: PHILOSOPHY ── */
+.philo-header{text-align:center;margin-bottom:80px;}
+.philo-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(28px,4vw,50px);font-weight:300;color:var(--text);
+  line-height:1.5;margin-bottom:24px;
+}
+.philo-sub{font-size:14px;color:var(--text-dim);max-width:520px;margin:0 auto;line-height:1.85;}
+
+.purple-bar{width:2px;height:56px;background:linear-gradient(to bottom,var(--purple),transparent);margin:0 auto 32px;}
+
+.philo-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.philo-card{background:var(--bg);padding:48px 40px;transition:background .3s;}
+.philo-card:hover{background:var(--bg-mid);}
+.philo-num{
+  font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;
+  color:rgba(93,204,122,.07);line-height:1;margin-bottom:22px;
+}
+.philo-card-title{
+  font-size:14px;font-weight:700;color:var(--green);
+  letter-spacing:.12em;margin-bottom:16px;text-transform:uppercase;
+}
+.philo-card-body{font-size:14px;line-height:1.9;color:var(--text-dim);font-weight:300;}
+
+/* ── SECTION 4: FEATURES ── */
+.feat-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(30px,4vw,52px);font-weight:300;color:var(--text);margin-bottom:72px;
+}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+.feat-card{
+  background:var(--bg);padding:52px 48px;
+  border-left:2px solid transparent;
+  position:relative;overflow:hidden;transition:all .3s;
+}
+.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--border);}
+.feat-card:hover{border-left-color:var(--green);background:rgba(14,26,14,.8);}
+.feat-num{
+  font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;
+  color:rgba(93,204,122,.06);position:absolute;top:28px;right:28px;line-height:1;
+}
+.feat-icon{width:44px;height:44px;color:var(--green);margin-bottom:24px;}
+.feat-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px;letter-spacing:.02em;}
+.feat-body{font-size:14px;line-height:1.9;color:var(--text-dim);font-weight:300;}
+
+/* ── SECTION 5: EXPERIENCE ── */
+.exp-section{padding:130px 48px;position:relative;overflow:hidden;}
+.exp-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 15% 50%,rgba(26,58,34,.45) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 60% at 85% 25%,rgba(76,29,149,.14) 0%,transparent 60%),
+    var(--bg);
+}
+.exp-inner{max-width:1200px;margin:0 auto;position:relative;z-index:3;}
+.exp-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(28px,5vw,68px);font-weight:300;line-height:1.4;
+  color:var(--text);max-width:780px;margin-bottom:64px;
+}
+.exp-h em{color:var(--green);font-style:italic;}
+
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.moment{
+  padding:40px 32px;border:1px solid var(--border);
+  background:rgba(13,24,13,.35);backdrop-filter:blur(4px);transition:all .3s;
+}
+.moment:hover{border-color:rgba(93,204,122,.3);background:rgba(13,24,13,.65);}
+.moment-time{font-size:10px;letter-spacing:.3em;color:var(--text-muted);text-transform:uppercase;margin-bottom:18px;}
+.moment-text{font-size:14px;line-height:1.95;color:var(--text-dim);font-weight:300;}
+
+/* ── SECTION 6: VISUAL WORLD ── */
+.vis-header{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-bottom:72px;align-items:end;}
+.vis-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(28px,4vw,48px);font-weight:300;color:var(--text);line-height:1.35;
+}
+.vis-body{font-size:14px;line-height:1.9;color:var(--text-dim);}
+
+.gallery{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:300px 300px;
+  gap:2px;
+}
+.g-item{background:var(--bg-light);overflow:hidden;position:relative;}
+.g-item:first-child{grid-row:span 2;}
+.g-inner{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);transition:border-color .3s;
+}
+.g-inner:hover{border-color:rgba(93,204,122,.25);}
+
+/* gallery css art */
+.g1-bg{background:radial-gradient(ellipse at 50% 40%,#1d3e14 0%,#0a1a0a 65%);}
+.g-candy-large{
+  width:110px;height:110px;border-radius:18px;
+  background:linear-gradient(135deg,#4ade80 0%,#16a34a 42%,#1a3a22 100%);
+  transform:rotate(-12deg);
+  box-shadow:0 0 64px rgba(93,204,122,.22);
+  position:relative;
+}
+.g-candy-large::after{
+  content:'';position:absolute;top:14%;left:14%;
+  width:26%;height:26%;background:rgba(255,255,255,.14);border-radius:50%;
+}
+.g2-bg{background:linear-gradient(135deg,#0d1a0d 0%,#1a0d2e 100%);}
+.g2-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);font-weight:300;
+  color:rgba(155,89,212,.55);text-align:center;line-height:1.2;font-style:italic;
+}
+.g3-bg{background:linear-gradient(180deg,#0a1a0a 0%,#0d180d 100%);}
+.g3-label{font-size:10px;letter-spacing:.28em;color:var(--text-muted);text-transform:uppercase;line-height:2;text-align:center;}
+.g4-bg{background:linear-gradient(135deg,#1a0d2e 0%,#0a0e0a 100%);}
+.g4-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3vw,42px);font-weight:300;
+  color:rgba(93,204,122,.38);text-align:center;line-height:1.25;font-style:italic;
+}
+.g5-bg{background:var(--bg);}
+.g5-label{font-size:10px;letter-spacing:.28em;color:var(--text-muted);text-transform:uppercase;line-height:2;text-align:center;}
+
+/* ── SECTION 7: CTA ── */
+.cta-section{padding:140px 48px;position:relative;overflow:hidden;text-align:center;}
+.cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 72% 72% at 50% 50%,#1a3a22 0%,var(--bg) 72%);
+}
+.cta-inner{max-width:760px;margin:0 auto;position:relative;}
+.cta-eyebrow{font-size:10px;letter-spacing:.4em;color:var(--green);text-transform:uppercase;margin-bottom:32px;}
+.cta-h{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  font-size:clamp(36px,6vw,78px);font-weight:300;color:var(--text);
+  line-height:1.2;margin-bottom:30px;
+}
+.cta-sub{font-size:15px;color:var(--text-dim);line-height:1.85;margin-bottom:52px;font-weight:300;}
+
+.btn-xl{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--green);color:var(--bg);
+  padding:20px 68px;font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.btn-xl:hover{background:var(--text);transform:translateY(-2px);box-shadow:0 8px 32px rgba(93,204,122,.2);}
+
+.cta-note{font-size:11px;color:var(--text-muted);margin-top:16px;letter-spacing:.05em;}
+
+.cta-options{
+  display:flex;gap:48px;justify-content:center;
+  margin-top:64px;padding-top:64px;border-top:1px solid var(--border);
+}
+.cta-opt{text-align:center;}
+.cta-opt-icon{margin-bottom:10px;}
+.cta-opt-title{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--text);text-transform:uppercase;margin-bottom:4px;}
+.cta-opt-desc{font-size:11px;color:var(--text-muted);}
+
+/* ── FOOTER ── */
+footer{padding:56px 48px;border-top:1px solid var(--border);}
+.foot-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:28px;
+}
+.foot-brand{font-size:17px;font-weight:700;letter-spacing:.22em;color:var(--green);text-transform:uppercase;}
+.foot-links{display:flex;gap:28px;}
+.foot-link{
+  font-size:10px;letter-spacing:.16em;color:var(--text-muted);
+  text-decoration:none;text-transform:uppercase;transition:color .2s;
+}
+.foot-link:hover{color:var(--green);}
+.foot-social{display:flex;gap:16px;}
+.foot-soc{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);text-decoration:none;transition:all .2s;
+}
+.foot-soc:hover{border-color:var(--green);color:var(--green);}
+.foot-copy{
+  width:100%;text-align:center;font-size:10px;color:var(--text-muted);
+  padding-top:28px;border-top:1px solid var(--border);margin-top:28px;letter-spacing:.1em;
+}
+
+/* ── ANIMATIONS ── */
+.fu{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav{padding:20px 24px;}
+  .nav.scrolled{padding:14px 24px;}
+  .sec,.sec-full,.exp-section,.cta-section{padding:80px 24px;}
+  .why-wrap,.vis-header{grid-template-columns:1fr;gap:48px;}
+  .philo-grid,.feat-grid{grid-template-columns:1fr;}
+  .moments{grid-template-columns:1fr;gap:16px;}
+  .gallery{grid-template-columns:1fr;grid-template-rows:auto;}
+  .g-item:first-child{grid-row:span 1;}
+  .g-item,.g-item:first-child{height:220px;}
+  .cta-options{flex-direction:column;gap:24px;}
+  .foot-inner{flex-direction:column;text-align:center;}
+  .foot-links,.foot-social{justify-content:center;}
+  .cta-group{flex-direction:column;align-items:center;}
+  .btn-primary,.btn-ghost,.btn-xl{width:100%;max-width:320px;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-brand">Matcha Monster</a>
+  <a href="#purchase" class="nav-cta">今すぐ購入</a>
+</nav>
+
+<!-- ═══════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Matcha Candy · Premium Edition</p>
+
+    <div class="candy-orb">
+      <img src="抹茶キャンディ.png" alt="MATCHA MONSTER CANDY">
+    </div>
+
+    <h1 class="hero-title serif">感覚を、<span class="ac">研ぎ澄ませ</span>。</h1>
+    <p class="hero-en">Sharpen your senses.</p>
+
+    <p class="hero-desc">
+      深みを、古くが終わらない。<br>
+      MATCHA MONSTERは、感覚の関係を変える抹茶キャンディ。
+    </p>
+
+    <div class="cta-group">
+      <a href="#purchase" class="btn-primary">
+        MONSTERを味わう
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#brand" class="btn-ghost">ブランドを知る</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      <span class="mq-text">感覚の覚醒</span><div class="mq-dot"></div>
+      <span class="mq-text">Sensory Awakening</span><div class="mq-dot"></div>
+      <span class="mq-text">抹茶 × アート</span><div class="mq-dot"></div>
+      <span class="mq-text">知覚の切り替え</span><div class="mq-dot"></div>
+      <span class="mq-text">Matcha Monster Candy</span><div class="mq-dot"></div>
+      <span class="mq-text">古くて終わらない力</span><div class="mq-dot"></div>
+      <span class="mq-text">Dark Premium</span><div class="mq-dot"></div>
+      <span class="mq-text">Contemporary Japanese</span><div class="mq-dot"></div>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-text">感覚の覚醒</span><div class="mq-dot"></div>
+      <span class="mq-text">Sensory Awakening</span><div class="mq-dot"></div>
+      <span class="mq-text">抹茶 × アート</span><div class="mq-dot"></div>
+      <span class="mq-text">知覚の切り替え</span><div class="mq-dot"></div>
+      <span class="mq-text">Matcha Monster Candy</span><div class="mq-dot"></div>
+      <span class="mq-text">古くて終わらない力</span><div class="mq-dot"></div>
+      <span class="mq-text">Dark Premium</span><div class="mq-dot"></div>
+      <span class="mq-text">Contemporary Japanese</span><div class="mq-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     SECTION 2 — WHY
+═══════════════════════════════ -->
+<section class="sec-full sec-bg">
+  <div class="why-wrap">
+    <div class="fu">
+      <p class="label">Sensation / 01</p>
+      <h2 class="why-h">なぜ、<em>この商品</em>が<br>必要なのか。</h2>
+      <div class="why-body">
+        <p>古い抹茶は知っている。<br>その深みを、感じたことがない人はいない。</p>
+        <p>しかしそれは——<br>ただの「いい感じ」で終わっていた。</p>
+        <p>MATCHA MONSTERは、感覚的なスイッチを目的として生まれた。<br>覚醒させるための、最小限の甘さ。</p>
+      </div>
+    </div>
+    <div class="fu d2">
+      <div class="blockquote">
+        <p>"抹茶の深みが、<br>感覚を切り替えるために<br>ここにある。"</p>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="stat-num serif" style="color:var(--green);">100%</div>
+          <div class="stat-label">抹茶使用</div>
+        </div>
+        <div>
+          <div class="stat-num serif" style="color:var(--purple-light);">零</div>
+          <div class="stat-label">妥協なし</div>
+        </div>
+        <div>
+          <div class="stat-num serif" style="color:var(--text-dim);">∞</div>
+          <div class="stat-label">感覚の深み</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 3 — PHILOSOPHY
+═══════════════════════════════ -->
+<section class="sec" id="brand">
+  <div class="philo-header fu">
+    <p class="label label-center">Philosophy / 02</p>
+    <div class="purple-bar"></div>
+    <h2 class="philo-h serif">MATCHA MONSTERは、<br>ただのお菓子ではない。</h2>
+    <p class="philo-sub">
+      和の伝統に根ざしながらも、感覚の覚醒と知覚を切り替えるための存在として再定義されたブランド。
+      古くていいのは、それが本物だから。
+    </p>
+  </div>
+  <div class="philo-grid">
+    <div class="philo-card fu">
+      <div class="philo-num">01</div>
+      <div class="philo-card-title">Awaken / 覚醒</div>
+      <p class="philo-card-body">感覚の奥にある知覚を、ひとつの抹茶キャンディが呼び覚ます。深みのある風味が、眠っていたモードを切り替える。</p>
+    </div>
+    <div class="philo-card fu d1">
+      <div class="philo-num">02</div>
+      <div class="philo-card-title">Edge / 先鋭</div>
+      <p class="philo-card-body">可愛いお菓子ではなく、研ぎ澄まされた刃のような存在。鋭く、静かで、しかし確実に感覚を変える。</p>
+    </div>
+    <div class="philo-card fu d2">
+      <div class="philo-num">03</div>
+      <div class="philo-card-title">Switch / 転換</div>
+      <p class="philo-card-body">仕事の合間。アイデアが止まったとき。感情をリセットしたいとき。MONSTERが、感覚の関係を変える。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+     SECTION 4 — FEATURES
+═══════════════════════════════ -->
+<section class="sec sec-bg" id="product">
+  <p class="label fu">Product / 03</p>
+  <h2 class="feat-h serif fu d1">感覚に届く、<br>4つの理由。</h2>
+  <div class="feat-grid">
+    <div class="feat-card fu">
+      <div class="feat-num">01</div>
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M24 8C15.16 8 8 15.16 8 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor" opacity="0.25"/>
+      </svg>
+      <h3 class="feat-title">純な抹茶の深み</h3>
+      <p class="feat-body">一粒に、抹茶の深みが圧縮されている。甘さに隠れた緑の力が、ゆっくりと感覚を解く。軽い口溶けではなく、滋味深い余韻を計算した風味設計。</p>
+    </div>
+    <div class="feat-card fu d1">
+      <div class="feat-num">02</div>
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M8 40L24 8L40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 30h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="feat-title">古くても終わらない</h3>
+      <p class="feat-body">食べやすい甘さだけではなく、持続する味わいの計画。噛むたびに変化し、最後まで「もう一口」を引き出す。これは、消えない感覚の余白。</p>
+    </div>
+    <div class="feat-card fu d2">
+      <div class="feat-num">03</div>
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="8" y="8" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="27" y="27" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M21 14.5h4a6 6 0 016 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="feat-title">感覚のスイッチ</h3>
+      <p class="feat-body">バッグやポケットに入れておけば、モードチェンジがいつでも可能。シンプルな一粒が、全く新しい感覚へのエントリーポイントになる。</p>
+    </div>
+    <div class="feat-card fu d3">
+      <div class="feat-num">04</div>
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4L28.5 18H44L32 26L36.5 40L24 32L11.5 40L16 26L4 18H19.5L24 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <h3 class="feat-title">記憶に残るデザイン</h3>
+      <p class="feat-body">商品そのものが、あなたとそれを食べた場所の記憶を変える。パッケージは部屋に、カバンに置いても美しい。嗜好品ではなく、アートとしての選択。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 5 — EXPERIENCE
+═══════════════════════════════ -->
+<section class="exp-section" id="experience">
+  <!-- lifestyle photo as dark bg -->
+  <div style="position:absolute;inset:0;z-index:0;">
+    <img src="楽しんでいるイメージ.png" alt=""
+      style="width:100%;height:100%;object-fit:cover;object-position:center 25%;
+             filter:brightness(.22) saturate(.6);" aria-hidden="true">
+  </div>
+  <!-- gradient overlay to ensure text legibility -->
+  <div style="position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to bottom,
+      rgba(7,12,7,.55) 0%,
+      rgba(7,12,7,.3) 40%,
+      rgba(7,12,7,.55) 100%);"></div>
+  <div class="exp-bg" style="z-index:2;"></div>
+  <div class="exp-inner">
+    <p class="label fu">Experience / 04</p>
+    <h2 class="exp-h serif fu d1">一粒で、<em>気持ちが変わる</em>ような瞬間——</h2>
+    <div class="moments">
+      <div class="moment fu d1">
+        <p class="moment-time">仕事の合間</p>
+        <p class="moment-text">アイデアが止まったとき。<br>モニターから離れて、<br>MONSTERをひとつ。<br>感覚を切り替えるために。</p>
+      </div>
+      <div class="moment fu d2">
+        <p class="moment-time">何かを始める前</p>
+        <p class="moment-text">大事な会議。<br>クリエイティブな作業。<br>感情をリセットして、<br>上げるためのシグナル。</p>
+      </div>
+      <div class="moment fu d3">
+        <p class="moment-time">夜になる前</p>
+        <p class="moment-text">昼から夜への移行。<br>和な雰囲気がほしいとき。<br>MONSTERが、感覚の<br>関係を変える。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 6 — VISUAL WORLD
+═══════════════════════════════ -->
+<section class="sec sec-bg">
+  <div class="vis-header">
+    <div class="fu">
+      <p class="label">Design World / 05</p>
+      <h2 class="vis-h serif">この一粒は、<br>デザインされている。</h2>
+    </div>
+    <div class="fu d2">
+      <p class="vis-body">MATCHA MONSTERが目指すのは、和らしい「おやつ」ではなく、感覚の新しいライフスタイル。グリーンの深み、パープルの余韻、暗くて美しい世界観。感覚まで含めて設計された抹茶キャンディ。</p>
+    </div>
+  </div>
+  <div class="gallery fu">
+    <!-- 1: main candy photo -->
+    <div class="g-item" style="background:#0a1a0a;">
+      <img src="抹茶キャンディ.png" alt="MATCHA MONSTER CANDY"
+        style="width:100%;height:100%;object-fit:cover;display:block;
+               filter:brightness(.95) saturate(1.1);
+               -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, rgba(0,0,0,.6) 62%, transparent 82%);
+               mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, rgba(0,0,0,.6) 62%, transparent 82%);
+               transition:transform .5s ease,filter .5s ease;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='brightness(1.08) saturate(1.25)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='brightness(.95) saturate(1.1)'">
+    </div>
+    <!-- 2 -->
+    <div class="g-item">
+      <div class="g-inner g2-bg">
+        <p class="g2-text">感覚<br>の深み</p>
+      </div>
+    </div>
+    <!-- 3: package -->
+    <div class="g-item" style="background:#0a1a0a;">
+      <img src="パッケージイメージ.png" alt="MATCHA MONSTER CANDY パッケージ"
+        style="width:100%;height:100%;object-fit:cover;display:block;
+               filter:brightness(.92) saturate(1.05);
+               transition:transform .5s ease,filter .5s ease;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='brightness(1.05) saturate(1.2)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='brightness(.92) saturate(1.05)'">
+    </div>
+    <!-- 4 -->
+    <div class="g-item">
+      <div class="g-inner g4-bg">
+        <p class="g4-text">古くて<br>終わらない</p>
+      </div>
+    </div>
+    <!-- 5: lifestyle -->
+    <div class="g-item" style="background:#0a0e0a;">
+      <img src="楽しんでいるイメージ.png" alt="MATCHA MONSTER ライフスタイル"
+        style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;
+               filter:brightness(.75) saturate(.85) contrast(1.05);
+               transition:transform .5s ease,filter .5s ease;"
+        onmouseover="this.style.transform='scale(1.06)';this.style.filter='brightness(.88) saturate(.95)'"
+        onmouseout="this.style.transform='scale(1)';this.style.filter='brightness(.75) saturate(.85) contrast(1.05)'">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 7 — PURCHASE CTA
+═══════════════════════════════ -->
+<section class="cta-section" id="purchase">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <p class="cta-eyebrow fu">Purchase / 06</p>
+    <div class="purple-bar"></div>
+    <h2 class="cta-h serif fu d1">あなたの感覚に、<br>MONSTERを。</h2>
+    <p class="cta-sub fu d2">
+      MATCHA MONSTER CANDYを、今すぐ体験してください。<br>
+      一粒から始まる、感覚の覚醒。
+    </p>
+    <div class="fu d3">
+      <a href="#" class="btn-xl">
+        今すぐ購入する
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M8 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="cta-note">送料・配送情報は購入ページでご確認ください</p>
+    </div>
+    <div class="cta-options fu d4">
+      <div class="cta-opt">
+        <div class="cta-opt-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="13" rx="1" stroke="#5dcc7a" stroke-width="1.5"/><path d="M8 8V6a4 4 0 018 0v2" stroke="#5dcc7a" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cta-opt-title">単品購入</div>
+        <div class="cta-opt-desc">まずは試してみたい方へ</div>
+      </div>
+      <div class="cta-opt">
+        <div class="cta-opt-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#9b59d4" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9b59d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cta-opt-title">定期購入</div>
+        <div class="cta-opt-desc">継続して感覚を磨く方へ</div>
+      </div>
+      <div class="cta-opt">
+        <div class="cta-opt-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="#c084fc" stroke-width="1.5"/><circle cx="12" cy="10" r="3" stroke="#c084fc" stroke-width="1.5"/></svg>
+        </div>
+        <div class="cta-opt-title">ギフト</div>
+        <div class="cta-opt-desc">贈り物としての抹茶体験</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     FOOTER
+═══════════════════════════════ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">Matcha Monster</div>
+    <div class="foot-links">
+      <a href="#" class="foot-link">About</a>
+      <a href="#" class="foot-link">Product</a>
+      <a href="#" class="foot-link">Privacy</a>
+      <a href="#" class="foot-link">Contact</a>
+    </div>
+    <div class="foot-social">
+      <a href="#" class="foot-soc" aria-label="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="#" class="foot-soc" aria-label="X">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <p class="foot-copy">© 2024 MATCHA MONSTER. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive: true});
+
+// Fade-up on scroll
+const fus = document.querySelectorAll('.fu');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+fus.forEach(el => obs.observe(el));
+
+// Smooth anchor
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
